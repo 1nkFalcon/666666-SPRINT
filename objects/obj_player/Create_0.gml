@@ -4,6 +4,8 @@
 // Inherit the parent event
 event_inherited();
 
+Yv = 10;
+
 groundAcceleration = 2
 airAcceleration = 0.5
 groundFriction = 0.9

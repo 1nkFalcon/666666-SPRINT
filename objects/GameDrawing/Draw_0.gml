@@ -5,6 +5,29 @@ var _skySprite = spr_sky;
 
 draw_sprite_stretched(spr_sky,0,0,0,room_width,horizonHeight);
 
+shader_set(shd_warped);
+
+shader_set_uniform_f(u_base,room_width,room_height);
+shader_set_uniform_f(u_horizon,horizonWidth,horizonHeight);
+shader_set_uniform_f(u_refx,obj_player.x);
+shader_set_uniform_f(u_close,closeWidth);
+shader_set_uniform_f(u_yoffset,0);
+
+for (var _i = MiscellaneousScriptz.playerDistance % 64; _i < room_height + 64; _i += 64) {
+	draw_sprite_stretched(spr_road,0,0,_i,room_width,64);
+	for (var _j = 1; _j < room_width / horizonWidth; _j++) {
+		draw_sprite_stretched(spr_ground,0,room_width*_j,_i,room_width,64);
+		draw_sprite_stretched(spr_ground,0,-room_width*_j,_i,room_width,64);
+	}
+}
+
+shader_set_uniform_f(u_yoffset,-384);
+with obj_windeffect {
+	draw_sprite(spr_wind,0,x,y+32);
+}
+
+shader_reset();
+
 for (var _i = 0; _i < 2; _i++) {
 	var _pos1 = translate_point(_i*room_width,0);
 	var _pos2 = translate_point(_i*room_width,room_height);
@@ -15,8 +38,8 @@ var _translate_point = translate_point;
 
 var _instances = [];
 
-for (var _i = 0; _i < array_length(gameInstances); _i++) {
-	with gameInstances[_i] {
+with obj_gameobject {
+	if sprite_index != -1 {
 		array_push(_instances,id);
 	}
 }
@@ -26,6 +49,6 @@ array_sort(_instances, function(a,b) {return a.depth < b.depth});
 for (var _i = 0; _i < array_length(_instances); _i++) {
 	with _instances[_i] {
 		var _newpos = _translate_point(x,y);
-		draw_sprite_ext(sprite_index,image_index,_newpos[0],_newpos[1] - (z * _newpos[2]),_newpos[2],_newpos[2],0,c_white,1)
+		draw_sprite_ext(sprite_index,image_index,_newpos[0],_newpos[1] - (z * _newpos[2]),_newpos[2]*drawScale,_newpos[2]*drawScale,0,c_white,1)
 	}
 }

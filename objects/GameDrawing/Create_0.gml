@@ -1,12 +1,18 @@
 /// @description Insert description here
 // You can write your code in this editor
 
-gameInstances = [obj_player,obj_obstacle] // all things to treat specially
+
 
 horizonHeight = room_height/2; // height at which the horizon STARTS
 horizonWidth = 128; // width of the horizon
 
 closeWidth = room_width * 2; // how wide the world is at the player's perspective
+
+u_base = shader_get_uniform(shd_warped,"u_base");
+u_horizon = shader_get_uniform(shd_warped,"u_horizon");
+u_refx = shader_get_uniform(shd_warped,"u_refx");
+u_close = shader_get_uniform(shd_warped,"u_close");
+u_yoffset = shader_get_uniform(shd_warped,"u_yoffset");
 
 function translate_point(_x,_y) {
 	var _xdiff = _x - obj_player.x;
