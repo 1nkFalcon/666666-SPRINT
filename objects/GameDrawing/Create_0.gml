@@ -15,7 +15,7 @@ u_close = shader_get_uniform(shd_warped,"u_close");
 u_yoffset = shader_get_uniform(shd_warped,"u_yoffset");
 
 function translate_point(_x,_y) {
-	var _xdiff = _x - obj_player.x;
+	var _xdiff = _x - x;
 	var _ypercentage = _y / room_height;
 	
 	//_ypercentage = 2-2/(1+_ypercentage);

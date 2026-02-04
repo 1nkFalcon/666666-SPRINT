@@ -1,6 +1,8 @@
 Xv = 0;
 Yv = 0;
 
+ignorePlayerMovement = false;
+
 z = 0;
 Zv = 0;
 

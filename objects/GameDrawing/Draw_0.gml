@@ -9,7 +9,7 @@ shader_set(shd_warped);
 
 shader_set_uniform_f(u_base,room_width,room_height);
 shader_set_uniform_f(u_horizon,horizonWidth,horizonHeight);
-shader_set_uniform_f(u_refx,obj_player.x);
+shader_set_uniform_f(u_refx,x);
 shader_set_uniform_f(u_close,closeWidth);
 shader_set_uniform_f(u_yoffset,0);
 
@@ -21,8 +21,9 @@ for (var _i = MiscellaneousScriptz.playerDistance % 64; _i < room_height + 64; _
 	}
 }
 
-shader_set_uniform_f(u_yoffset,-384);
+var _u_yoffset = u_yoffset;
 with obj_windeffect {
+	shader_set_uniform_f(_u_yoffset,-z);
 	draw_sprite(spr_wind,0,x,y+32);
 }
 
@@ -39,7 +40,7 @@ var _translate_point = translate_point;
 var _instances = [];
 
 with obj_gameobject {
-	if sprite_index != -1 {
+	if sprite_index != -1 && y > 0 {
 		array_push(_instances,id);
 	}
 }

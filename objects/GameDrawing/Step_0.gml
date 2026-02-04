@@ -3,3 +3,5 @@
 with obj_gameobject {
 	depth = -y;
 }
+
+x += (obj_player.x - x) / 8

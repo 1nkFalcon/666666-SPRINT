@@ -3,3 +3,11 @@
 event_inherited();
 
 Yv = 0;
+
+parriable = false;
+
+if random(1) < 0.1 {
+	parriable = true;
+}
+
+destroyEffect = 1;
