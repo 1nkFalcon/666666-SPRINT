@@ -40,7 +40,7 @@ var _translate_point = translate_point;
 var _instances = [];
 
 with obj_gameobject {
-	if sprite_index != -1 && y > 0 {
+	if sprite_index != -1 && y > 0 && selfDraw != -1 {
 		array_push(_instances,id);
 	}
 }
@@ -50,6 +50,6 @@ array_sort(_instances, function(a,b) {return a.depth < b.depth});
 for (var _i = 0; _i < array_length(_instances); _i++) {
 	with _instances[_i] {
 		var _newpos = _translate_point(x,y);
-		draw_sprite_ext(sprite_index,image_index,_newpos[0],_newpos[1] - (z * _newpos[2]),_newpos[2]*drawScale,_newpos[2]*drawScale,0,c_white,1)
+		selfDraw(_newpos[0],_newpos[1],_newpos[2]);
 	}
 }

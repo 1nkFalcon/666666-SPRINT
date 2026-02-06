@@ -16,3 +16,7 @@ function collision_special(_x) {
 	}
 	return false;
 }
+
+function draw_self_default(_x,_y,_scale) {
+	draw_sprite_ext(sprite_index,image_index,_x,_y - (z * _scale),_scale*drawScale,_scale*drawScale,0,c_white,1)
+}
