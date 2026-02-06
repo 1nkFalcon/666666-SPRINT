@@ -8,12 +8,19 @@ if MiscellaneousScriptz.hitstop <= 0 {
 	var _y = y;
 	var _z = z;
 	var _id = id;
+	var _hits = hits;
 	with obj_obstacle {
 		if z == _z && point_distance(x,y,_x,_y) < 64 {
-			audio_play_sound(snd_break,0,0);
+			audio_play_sound(snd_break,0,0,,,power(1.2,_hits));
+			_hits++;
 			instance_create_depth(x,y,0,obj_hiteffect);
 			instance_destroy();
 		}
+	}
+	hits = _hits;
+	
+	if (x < 0 && Xv < 0) || (x > room_width && Xv > 0) {
+		Xv *= -random_range(1,2);
 	}
 	
 	if y < 0 {

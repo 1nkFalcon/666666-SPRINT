@@ -6,4 +6,6 @@ ignorePlayerMovement = true;
 
 Yv = -10;
 
-Xv = random_range(-10,10);
+Xv = random_range(-30,30);
+
+hits = 0;
