@@ -14,6 +14,9 @@ if MiscellaneousScriptz.hitstop <= 0 {
 			audio_play_sound(snd_break,0,0,,,power(1.2,_hits));
 			_hits++;
 			instance_create_depth(x,y,0,obj_hiteffect);
+			if parriable {
+				instance_create_depth(x,y,0,obj_projectile);
+			}
 			instance_destroy();
 		}
 	}

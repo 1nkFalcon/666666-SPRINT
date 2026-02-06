@@ -33,11 +33,11 @@ if MiscellaneousScriptz.hitstop <= 0 {
 
 	if x < 0 && Xv < 0 {
 		Xv -= 1;
-		Xv *= -0.5;
+		Xv *= -1.5;
 	}
 	if x > room_width && Xv > 0 {
 		Xv += 1;
-		Xv *= -0.5;
+		Xv *= -1.5;
 	}
 	
 	if dashTime < 0 {
