@@ -75,6 +75,7 @@
     {"id":{"name":"spr_ground","path":"sprites/spr_ground/spr_ground.yy",},},
     {"id":{"name":"spr_hit","path":"sprites/spr_hit/spr_hit.yy",},},
     {"id":{"name":"spr_obstacle_parriable","path":"sprites/spr_obstacle_parriable/spr_obstacle_parriable.yy",},},
+    {"id":{"name":"spr_obstacle_spikes","path":"sprites/spr_obstacle_spikes/spr_obstacle_spikes.yy",},},
     {"id":{"name":"spr_obstacle","path":"sprites/spr_obstacle/spr_obstacle.yy",},},
     {"id":{"name":"spr_parry","path":"sprites/spr_parry/spr_parry.yy",},},
     {"id":{"name":"spr_player_dash","path":"sprites/spr_player_dash/spr_player_dash.yy",},},

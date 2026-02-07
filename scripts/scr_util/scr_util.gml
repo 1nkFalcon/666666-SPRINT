@@ -37,11 +37,19 @@ function collision_general(_x,_y,_obj) {
 	return false;
 }
 
-function create_obstacle(_x,_y,_sprite=spr_obstacle,_Xv=0,_Yv=0,_ignorePlayerMovement=false) {
+function create_obstacle(_x,_y,_sprite=-1,_Xv=0,_Yv=0,_ignorePlayerMovement=false,_parriable=-1) {
 	with instance_create_depth(_x,_y,0,obj_obstacle) {
 		Xv = _Xv;
 		Yv = _Yv;
 		ignorePlayerMovement = _ignorePlayerMovement;
+		if _parriable != -1 {
+			parriable = _parriable;
+		}
+		if _sprite == -1 {
+			sprite_index = parriable ? spr_obstacle_parriable : spr_obstacle;
+		} else {
+			sprite_index = _sprite;
+		}
 	}
 }
 
@@ -79,7 +87,7 @@ global.StyleTypes = {
 	DESTROY: new bonus_type("BOWLING",10,30),
 	CHAIN: new bonus_type("CHAIN",50,78),
 	DAMAGE: new bonus_type("HIT",-400,0),
-	REFUEL: new bonus_type("REFUEL",-200,0),
+	REFUEL: new bonus_type("REFUEL",200,70),
 	HIT: new bonus_type("HIT",200,180),
 	KILL: new bonus_type("KILL",1000,232),
 	HARVEST: new bonus_type("HARVEST",2000,232)

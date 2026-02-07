@@ -6,6 +6,11 @@ if GameManager.hitstop <= 0 {
 		movementCooldown = irandom_range(60,200);
 	}
 	
+	if attackCooldown <= 0 {
+		var _shootDirection = point_direction(x,y,obj_player.x,obj_player.y);
+		create_obstacle(x,y,spr_obstacle_spikes,lengthdir_x(4,_shootDirection),lengthdir_x(4,_shootDirection),true,false)
+	}
+	
 	Xv = (targetx - x) / 10
 	x += Xv;
 	y += Yv;

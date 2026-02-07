@@ -12,7 +12,7 @@ obstacleRarity = 100;
 patternRarity = 2000;
 windRarity = 100;
 decoRarity = 20;
-fuelRarity = 777;
+fuelRarity = 3333;
 
 enemyCooldown = 0;
 

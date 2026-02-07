@@ -8,6 +8,7 @@ HP = 3;
 
 ignorePlayerMovement = true;
 
+attackCooldown = 60;
 movementCooldown = 0;
 targetx = random(room_width)
 

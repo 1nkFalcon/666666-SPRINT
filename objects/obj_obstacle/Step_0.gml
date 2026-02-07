@@ -1,7 +1,6 @@
 /// @description Insert description here
 // You can write your code in this editor
 if GameManager.hitstop <= 0 {
-	sprite_index = parriable ? spr_obstacle_parriable : spr_obstacle;
 	
 	x += Xv;
 	y += Yv;

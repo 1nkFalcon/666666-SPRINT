@@ -13,6 +13,9 @@ if GameManager.hitstop <= 0 {
 				audio_play_sound(snd_refuel,0,0);
 				award_style(x,y,global.StyleTypes.HARVEST,1)
 				GameManager.player_parry();
+				repeat(5) {
+					instance_create_depth(x,y,0,obj_projectile)
+				}
 			}
 			
 			GameManager.playerFuel += GameManager.maxPlayerFuel * 0.5;
