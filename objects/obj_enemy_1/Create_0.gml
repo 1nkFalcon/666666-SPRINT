@@ -6,3 +6,4 @@ attackCooldown = 60;
 attackCycle = 0;
 movementCooldown = 0;
 targetx = random(room_width)
+drawScale = 12;
