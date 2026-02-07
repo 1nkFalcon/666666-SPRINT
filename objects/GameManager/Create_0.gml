@@ -38,6 +38,19 @@ playerStyleActivity = 0;
 maxPlayerStyleActivity = 20000;
 playerStyleDisplayDecay = 0;
 
+thresholds = [
+	20_000,
+	50_000,
+	80_000,
+	140_000
+]
+currentThreshold = 0;
+
+thresholdTexts = [
+	"YOU'VE CAUGHT SOMEONE'S ATTENTION...",
+	"STOP! YOU ARE VIOLATING THE LAW!"
+]
+
 parryStreak = 0;
 function player_parry() {
 	parryStreak++;

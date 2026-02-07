@@ -8,11 +8,6 @@ HP = 3;
 
 ignorePlayerMovement = true;
 
-attackCooldown = 60;
-attackCycle = 0;
-movementCooldown = 0;
-targetx = random(room_width)
-
 drawScale = 4;
 
 function self_hit() {

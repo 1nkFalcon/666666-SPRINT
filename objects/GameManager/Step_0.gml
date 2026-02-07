@@ -48,8 +48,8 @@ if dist_meet_frequency(fuelRarity) {
 	instance_create_depth(random(room_width),0,0,obj_refuel);
 }
 if enemyCooldown < 0 {
-	instance_create_depth(-room_width*8,room_height/4+random_range(-64,64),0,obj_enemy);
-	enemyCooldown = instance_number(obj_enemy) * 1200;
+	instance_create_depth(-room_width*8,room_height/4+random_range(-64,64),0,obj_enemy_1);
+	enemyCooldown = instance_number(obj_enemy_1) * 1200;
 }
 
 if hitstop < 0 {
@@ -92,6 +92,7 @@ if gameEnd {
 		endAnimation += (1 - endAnimation) / 20
 	}
 } else {
+	obj_player.takeInput = 1;
 	runTime ++;
 }
 
