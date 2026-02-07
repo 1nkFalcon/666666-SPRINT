@@ -36,15 +36,21 @@ if GameManager.hitstop <= 0 {
 	
 	if behavior == 1 {
 		if lifetime < 120 {
-			y += (room_height/4 - y) / 10;
-			z = (128 - z) / 10
+			Yv = (room_height*3/5 - y) / 10;
+			z = (4096 - z) / 20;
 		} else if lifetime == 120 {
 			var _target = instance_random(obj_enemy);
+			var _tx, _ty;
 			if instance_exists(_target) {
-				Xv = (_target.x - x) / 30;
-				Yv = (_target.y - y) / 30;
-				Zv = -z/30;
+				_tx = _target.x;
+				_ty = _target.y;
+			} else {
+				_tx = random(room_width);
+				_ty = room_height/2;
 			}
+			Xv = (_tx - x) / 30;
+			Yv = (_ty - y) / 30;
+			Zv = -z/30;
 		} else if lifetime >= 150 {
 			var _hits = hits;
 			with obj_obstacle {
@@ -69,7 +75,7 @@ if GameManager.hitstop <= 0 {
 				}
 			}
 			with instance_create_depth(x,y,0,obj_hiteffect) {
-				drawSize = 16;
+				drawScale *= 16;
 			}
 			instance_destroy();
 		}

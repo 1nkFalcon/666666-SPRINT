@@ -36,7 +36,7 @@ function collision_general(_x,_y,_obj) {
 	var _id = id;
 	with _obj {
 		if place_meeting(x,y,_id) {
-			if abs(_id.z - z) < 32 {
+			if abs(_id.z - z) < (_id.z < z ? _id.height : height) {
 				_id.x = _prevx;
 				_id.y = _prevy;
 				return true;

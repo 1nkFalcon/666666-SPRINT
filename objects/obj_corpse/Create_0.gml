@@ -4,6 +4,8 @@ event_inherited();
 
 ignorePlayerMovement = true;
 
+height = 64;
+
 Yv = 0;
 
 drawScale = 2;

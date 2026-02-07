@@ -1,6 +1,8 @@
 Xv = 0;
 Yv = 0;
 
+height = 32;
+
 ignorePlayerMovement = false;
 
 z = 0;
