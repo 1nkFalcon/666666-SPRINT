@@ -68,13 +68,29 @@ draw_set_color(c_black);
 draw_set_alpha(0.8);
 draw_rectangle(0,0,_endAnim,_guiHeight,false);
 
+var _bossExists = false;
+with obj_enemy {
+	if boss {
+		_bossExists = true;
+	}
+}
+
+if _bossExists {
+	draw_set_color(c_black);
+	draw_circle_bar(_x,_y,576,90-_barSpread/2,_barSpread,24);
+	draw_set_color(c_green);
+	var _percentage = (playerStyle - thresholds[currentThreshold-1])/(thresholds[currentThreshold]-thresholds[currentThreshold-1]);
+	draw_circle_bar(_x,_y,576,90-_barSpread/2,max(0,1-_barSpread*_percentage),20);
+	draw_text_background(_x,_y+576,"PROGRESS",3,0,c_red)
+}
+
 var _lines = [
-	string("DISTANCE TRAVELLED (YOUR GOAL): {0}m",playerDistance/20),
-	string("STYLE EARNED: {0}",playerStyle),
+	string("STYLE EARNED (YOUR GOAL): {0}",playerStyle),
+	string("DISTANCE TRAVELLED: {0}m",playerDistance/20),
 	string("TIME SURVIVED: {0}SEC",runTime/60),
 	"",
 	"THANKS FOR PLAYING!",
-	"PRESS F1 TO TRY ANOTHER RUN"
+	"PRESS [P] TO TRY ANOTHER RUN"
 ]
 
 draw_set_halign(fa_left);

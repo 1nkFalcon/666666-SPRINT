@@ -2,6 +2,7 @@
 // You can write your code in this editor
 event_inherited();
 
+
 Yv = 0;
 
 HP = 3;
@@ -20,3 +21,5 @@ function self_hit() {
 		drawScale *= 4;
 	}
 }
+
+boss = false;

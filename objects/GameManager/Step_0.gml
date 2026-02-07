@@ -7,10 +7,11 @@ with obj_gameobject {
 	}
 }
 
-if dist_meet_frequency(obstacleRarity) {
+var _obstacleRate = obstacleSpawnRate == 0 ? infinity : 1/obstacleSpawnRate;
+if dist_meet_frequency(obstacleRarity*_obstacleRate) {
 	create_obstacle(random(room_width),0);
 }
-if dist_meet_frequency(patternRarity) {
+if dist_meet_frequency(patternRarity*_obstacleRate) {
 	switch irandom(2) {
 		case 0:
 			for (var _i = 0; _i < 20; _i++) {
@@ -49,7 +50,7 @@ if dist_meet_frequency(fuelRarity) {
 }
 if enemyCooldown1 < 0 {
 	instance_create_depth(room_width*8,room_height/4+random_range(-64,64),0,obj_enemy_1);
-	enemyCooldown1 = instance_number(obj_enemy_2) * 1200;
+	enemyCooldown1 = instance_number(obj_enemy_1) * 1200;
 }
 if enemyCooldown2 < 0 {
 	instance_create_depth(-room_width*8,room_height/4+random_range(-64,64),0,obj_enemy_2);
@@ -82,8 +83,8 @@ if hitstop < 0 {
 			playerFuel = min(maxPlayerFuel,playerFuel-0.5);
 		}
 	}
-	enemyCooldown1--;
-	enemyCooldown2--;
+	enemyCooldown1-=enemySpawnRate;
+	enemyCooldown2-=enemySpawnRate;
 }
 
 gameEnd = playerFuel < 0;
@@ -106,10 +107,17 @@ if playerStyle > thresholds[currentThreshold] {
 	currentThreshold++;
 	switch currentThreshold {
 		case 1:
+			obstacleSpawnRate = 0.5;
 			enemyCooldown2 = 0;
 			break;
 		case 2:
 			enemyCooldown1 = 0;
+			break;
+		case 3:
+			obstacleSpawnRate = 1;
+			break;
+		case 4:
+			enemySpawnRate = 2;
 			break;
 	}
 }

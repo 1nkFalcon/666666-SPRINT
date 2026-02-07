@@ -32,7 +32,7 @@ selfDraw = function(_x,_y,_scale) {
 			displayText[_i],
 			_scale,
 			textAngle,
-			make_colour_hsv(color,255*(0.7+0.2*sin(lifespan/8)),255)
+			make_colour_hsv(color,255*(0.7+0.2*sin(lifespan/8)),128)
 		)
 	}
 	draw_set_alpha(1);
