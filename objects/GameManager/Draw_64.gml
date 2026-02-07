@@ -76,12 +76,14 @@ with obj_enemy {
 }
 
 if _bossExists {
+	_barSpread = 60;
 	draw_set_color(c_black);
-	draw_circle_bar(_x,_y,576,90-_barSpread/2,_barSpread,24);
+	draw_circle_bar(_x,_y+128,576,90-_barSpread/2,_barSpread,24);
 	draw_set_color(c_green);
 	var _percentage = (playerStyle - thresholds[currentThreshold-1])/(thresholds[currentThreshold]-thresholds[currentThreshold-1]);
-	draw_circle_bar(_x,_y,576,90-_barSpread/2,max(0,1-_barSpread*_percentage),20);
-	draw_text_background(_x,_y+576,"PROGRESS",3,0,c_red)
+	show_debug_message(_percentage);
+	draw_circle_bar(_x,_y+128,576,90+_barSpread/2,-_barSpread*max(0,1-_percentage),20);
+	draw_text_background(_x,_y-576,"PROGRESS",3,0,c_red)
 }
 
 var _lines = [

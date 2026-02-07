@@ -7,6 +7,9 @@ with obj_gameobject {
 	}
 }
 
+playerStyle += (floor(playerDistance/20) > floor(prevDistance/20))
+playerStyle += (runTime % 5) == 0;
+
 var _obstacleRate = obstacleSpawnRate == 0 ? infinity : 1/obstacleSpawnRate;
 if dist_meet_frequency(obstacleRarity*_obstacleRate) {
 	create_obstacle(random(room_width),0);
@@ -55,6 +58,10 @@ if enemyCooldown1 < 0 {
 if enemyCooldown2 < 0 {
 	instance_create_depth(-room_width*8,room_height/4+random_range(-64,64),0,obj_enemy_2);
 	enemyCooldown2 = instance_number(obj_enemy_2) * 300;
+}
+if enemyCooldown4 < 0 {
+	instance_create_depth(room_width*8,room_height/4+random_range(-64,64),0,obj_enemy_4);
+	enemyCooldown4 = instance_number(obj_enemy_2) * 600;
 }
 
 if hitstop < 0 {
@@ -118,6 +125,29 @@ if playerStyle > thresholds[currentThreshold] {
 			break;
 		case 4:
 			enemySpawnRate = 2;
+			break;
+		case 5:
+			obstacleSpawnRate = 0.2;
+			enemySpawnRate = 4;
+			break;
+		case 6:
+			obstacleSpawnRate = 0;
+			enemySpawnRate = 0;
+			instance_create_depth(-room_width*8,room_height/3,0,obj_enemy_3);
+			break;
+		case 7:
+			instance_destroy(obj_enemy_3);
+			obstacleSpawnRate = 3;
+			enemySpawnRate = 0.5;
+			enemyCooldown1 = infinity;
+			enemyCooldown2 = infinity;
+			enemyCooldown4 = 0;
+			break;
+		case 8:
+			obstacleSpawnRate = 1;
+			enemySpawnRate = 1;
+			enemyCooldown1 = 0;
+			enemyCooldown2 = 0;
 			break;
 	}
 }

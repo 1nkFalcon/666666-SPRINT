@@ -13,7 +13,7 @@ if GameManager.hitstop <= 0 {
 		var _shootDirection = point_direction(x,y,obj_player.x,obj_player.y);
 		var _special = attackCycle == 2
 		create_obstacle(x,y,64,_special ? spr_obstacle_spikes_parriable : spr_obstacle_spikes,lengthdir_x(16,_shootDirection),lengthdir_y(16,_shootDirection),true,_special)
-		attackCooldown = 60;
+		attackCooldown = 120;
 		attackCycle++;
 		if attackCycle == 3 {
 			attackCycle = 0;

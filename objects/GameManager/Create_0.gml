@@ -24,6 +24,7 @@ fuelRarity = 1111;
 
 enemyCooldown1 = infinity;
 enemyCooldown2 = infinity;
+enemyCooldown4 = infinity;
 
 function dist_meet_frequency(_rarity) {
 	return (floor(playerDistance/_rarity) > floor(prevDistance/_rarity))
@@ -43,22 +44,31 @@ maxPlayerStyleActivity = 20000;
 playerStyleDisplayDecay = 0;
 
 thresholds = [
-	20_000, // 0
-	50_000, // 1
-	80_000, // 2
-	140_000, // 3
-	180_000, // 4
-	240_000 // 5
+	10_000, // 0
+	30_000, // 1
+	50_000, // 2
+	80_000, // 3
+	120_000, // 4
+	150_000, // 5
+	200_000, // 6
+	300_000, // 7
+	400_000, // 8
+	500_000, // 9
+	999_999_999
 ]
 currentThreshold = 0;
 
 thresholdTexts = [
 	"YOU'VE CAUGHT SOMEONE'S ATTENTION...", // 1
 	"KEEP GOING!!", // 2
-	"IDK WHAT ELSE TO SAY LOL", // 3
-	"YOUR ENEMIES GROW AGGRESSIVE", // 4
-	"AN OMINOUS FEELING OVERCOMES YOU...", // 5
-	"THE CHALLENGER APPEARS!"
+	"YOUR ENEMIES GROW AGGRESSIVE", // 3
+	"AN OMINOUS FEELING OVERCOMES YOU...", // 4
+	"SOMETHING IS COMING!", // 5
+	"THE CHALLENGER APPEARS!", // 6
+	"THE CHALLENGER FALLS...", // 7
+	"SOMETHING ELSE IS COMING", // 8
+	"THE FINAL CHALLENGER HAS ARRIVED!", // 9
+	"THE FINAL CHALLENGER FALLS..." // 10
 ]
 
 parryStreak = 0;
