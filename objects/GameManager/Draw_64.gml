@@ -20,13 +20,16 @@ with obj_style_display_helper {
 	draw_text_background(_guiWidth-x,y,text,2,0,color);
 }
 
-draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
-draw_text_background(_guiWidth/2 + _endAnim,48,string("{0}m",playerDistance/20),5,0,#998e1a);
-draw_text_background(_guiWidth/2 + _endAnim,104,"DISTANCE TRAVELED",3,0,c_black);
 
+draw_text_background(_guiWidth - 32 + _endAnim,104,string(thresholds[currentThreshold]-playerStyle),5,0,#998e1a);
+draw_text_background(_guiWidth - 32 + _endAnim,48,"MORE STYLE REQUIRED",3,0,c_black);
 
 draw_set_halign(fa_left);
+draw_text_background(32 + _endAnim,_guiHeight-104,string("{0}m",playerDistance/20),5,0,#998e1a);
+draw_text_background(32 + _endAnim,_guiHeight-48,"DISTANCE TRAVELED",3,0,c_black);
+
+
 draw_text_background(32 + _endAnim,104,"RUN TIME",3,0,c_black);
 draw_text_background(32 + _endAnim,48,string("{0}SEC",runTime/60),5,0,#998e1a);
 

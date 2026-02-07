@@ -47,9 +47,13 @@ if dist_meet_frequency(decoRarity) {
 if dist_meet_frequency(fuelRarity) {
 	instance_create_depth(random(room_width),0,0,obj_refuel);
 }
-if enemyCooldown < 0 {
-	instance_create_depth(-room_width*8,room_height/4+random_range(-64,64),0,obj_enemy_1);
-	enemyCooldown = instance_number(obj_enemy_1) * 1200;
+if enemyCooldown1 < 0 {
+	instance_create_depth(room_width*8,room_height/4+random_range(-64,64),0,obj_enemy_1);
+	enemyCooldown1 = instance_number(obj_enemy_2) * 1200;
+}
+if enemyCooldown2 < 0 {
+	instance_create_depth(-room_width*8,room_height/4+random_range(-64,64),0,obj_enemy_2);
+	enemyCooldown2 = instance_number(obj_enemy_2) * 300;
 }
 
 if hitstop < 0 {
@@ -78,7 +82,8 @@ if hitstop < 0 {
 			playerFuel = min(maxPlayerFuel,playerFuel-0.5);
 		}
 	}
-	enemyCooldown--;
+	enemyCooldown1--;
+	enemyCooldown2--;
 }
 
 gameEnd = playerFuel < 0;
@@ -94,6 +99,19 @@ if gameEnd {
 } else {
 	obj_player.takeInput = 1;
 	runTime ++;
+}
+
+if playerStyle > thresholds[currentThreshold] {
+	instance_create_depth(0,0,0,obj_warning_helper).text = thresholdTexts[currentThreshold];
+	currentThreshold++;
+	switch currentThreshold {
+		case 1:
+			enemyCooldown2 = 0;
+			break;
+		case 2:
+			enemyCooldown1 = 0;
+			break;
+	}
 }
 
 prevDistance = playerDistance;

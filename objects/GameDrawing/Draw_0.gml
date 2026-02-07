@@ -45,7 +45,7 @@ with obj_gameobject {
 	}
 }
 
-array_sort(_instances, function(a,b) {return a.depth < b.depth});
+array_sort(_instances, function(a,b) {return a.y > b.y});
 
 shader_set(shd_flash);
 for (var _i = 0; _i < array_length(_instances); _i++) {

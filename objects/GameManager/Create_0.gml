@@ -19,7 +19,8 @@ windRarity = 100;
 decoRarity = 20;
 fuelRarity = 2222;
 
-enemyCooldown = 0;
+enemyCooldown1 = infinity;
+enemyCooldown2 = infinity;
 
 function dist_meet_frequency(_rarity) {
 	return (floor(playerDistance/_rarity) > floor(prevDistance/_rarity))
@@ -48,7 +49,8 @@ currentThreshold = 0;
 
 thresholdTexts = [
 	"YOU'VE CAUGHT SOMEONE'S ATTENTION...",
-	"STOP! YOU ARE VIOLATING THE LAW!"
+	"KEEP GOING!!",
+	"IDK WHAT ELSE TO SAY LOL"
 ]
 
 parryStreak = 0;

@@ -4,6 +4,7 @@ if GameManager.hitstop <= 0 {
 	
 	x += Xv;
 	y += Yv;
+	z += Zv;
 	
 	if y > room_height + 32 {
 		if collision_special(x) {

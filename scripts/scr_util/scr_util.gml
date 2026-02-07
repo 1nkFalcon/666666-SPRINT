@@ -48,8 +48,9 @@ function collision_general(_x,_y,_obj) {
 	return false;
 }
 
-function create_obstacle(_x,_y,_z=0,_sprite=-1,_Xv=0,_Yv=0,_ignorePlayerMovement=false,_parriable=-1) {
-	with instance_create_depth(_x,_y,0,obj_obstacle) {
+function create_obstacle(_x,_y,_z=0,_sprite=-1,_Xv=0,_Yv=0,_ignorePlayerMovement=false,_parriable=-1,_type=obj_obstacle) {
+	var _id;
+	with instance_create_depth(_x,_y,0,_type) {
 		z = _z;
 		Xv = _Xv;
 		Yv = _Yv;
@@ -62,7 +63,9 @@ function create_obstacle(_x,_y,_z=0,_sprite=-1,_Xv=0,_Yv=0,_ignorePlayerMovement
 		} else {
 			sprite_index = _sprite;
 		}
+		_id = id;
 	}
+	return _id;
 }
 
 function collision_special(_x) {
