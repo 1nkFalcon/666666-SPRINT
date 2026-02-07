@@ -15,6 +15,7 @@ endAnimation = 0;
 
 obstacleSpawnRate = 1;
 enemySpawnRate = 1;
+fuelSpawnRate = 2;
 
 obstacleRarity = 100;
 patternRarity = 2000;
