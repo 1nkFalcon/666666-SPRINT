@@ -33,8 +33,10 @@ if instance_exists(GameDrawing) {
 }
 _y = _guiHeight/2;
 draw_circle_bar(_x,_y,512,225,-90,24);
-draw_set_color(c_green);
+draw_set_color(c_orange);
 draw_circle_bar(_x,_y,512,225,-max(0,90*playerFuel/maxPlayerFuel),20);
+draw_set_color(c_green);
+draw_circle_bar(_x,_y,512,225,-max(0,90*playerFuelCooldown/120),20);
 draw_text_background(_x+lengthdir_x(512,130),_y+lengthdir_y(512,130),"FUEL",3,-50,c_black)
 
 draw_set_color(c_black);

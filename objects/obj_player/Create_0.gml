@@ -8,7 +8,7 @@ ignorePlayerMovement = true;
 
 baseSpeed = 10;
 minSpeed = 8;
-maxSpeed = 30;
+maxSpeed = 25;
 Yv = 0;
 
 groundAcceleration = 2

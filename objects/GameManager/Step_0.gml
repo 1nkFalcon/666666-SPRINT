@@ -8,28 +8,28 @@ with obj_gameobject {
 }
 
 if dist_meet_frequency(obstacleRarity) {
-	instance_create_depth(random(room_width),0,0,obj_obstacle);
+	create_obstacle(random(room_width),0);
 }
 if dist_meet_frequency(patternRarity) {
 	switch irandom(2) {
 		case 0:
 			for (var _i = 0; _i < 20; _i++) {
-				instance_create_depth(room_width/20*_i,_i*20,0,obj_obstacle);
-				instance_create_depth(room_width/20*(20-_i),_i*20,0,obj_obstacle);
+				create_obstacle(room_width/20*_i,_i*20)
+				create_obstacle(room_width/20*(20-_i),_i*20);
 			}
 			break;
 		case 1:
 			for (var _i = 0; _i < 10; _i++) {
-				instance_create_depth(room_width/20*(10+_i),_i*20,0,obj_obstacle);
-				instance_create_depth(room_width/20*(10-_i),_i*20,0,obj_obstacle);
-				instance_create_depth(room_width/20*(10+_i),(20-_i)*20,0,obj_obstacle);
-				instance_create_depth(room_width/20*(10-_i),(20-_i)*20,0,obj_obstacle);
+				create_obstacle(room_width/20*(10+_i),_i*20);
+				create_obstacle(room_width/20*(10-_i),_i*20);
+				create_obstacle(room_width/20*(10+_i),(20-_i)*20);
+				create_obstacle(room_width/20*(10-_i),(20-_i)*20);
 			}
 			break;
 		case 2:
 			for (var _i = 0; _i < 20; _i++) {
 				for (var _j = 0; _j < 4; _j++) {
-					instance_create_depth(room_width/20*_i,_j*100,0,obj_obstacle);
+					create_obstacle(room_width/20*_i,_j*100);
 				}
 			}
 			break;
@@ -47,8 +47,9 @@ if dist_meet_frequency(decoRarity) {
 if dist_meet_frequency(fuelRarity) {
 	instance_create_depth(random(room_width),0,0,obj_refuel);
 }
-if dist_meet_frequency(enemyRarity) {
+if enemyCooldown < 0 {
 	instance_create_depth(-room_width*8,room_height/4+random_range(-64,64),0,obj_enemy);
+	enemyCooldown = instance_number(obj_enemy) * 1200;
 }
 
 if hitstop < 0 {
@@ -69,7 +70,11 @@ if hitstop < 0 {
 	playerStyleActivity = clamp(playerStyleActivity,0,maxPlayerStyleActivity);
 	obj_player.baseSpeed = max(obj_player.minSpeed,lerp(0,obj_player.maxSpeed,playerStyleActivity/maxPlayerStyleActivity))
 	playerTempStyle -= playerTempStyle / 20;
-	playerFuel = min(maxPlayerFuel,playerFuel-1);
+	playerFuelCooldown--;
+	if playerFuelCooldown < 0 {
+		playerFuel = min(maxPlayerFuel,playerFuel-1);
+	}
+	enemyCooldown--;
 }
 
 prevDistance = playerDistance;

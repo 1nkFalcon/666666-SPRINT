@@ -27,12 +27,12 @@ if GameManager.hitstop <= 0 {
 	
 	if HP <= 0 {
 		award_style(x,y,global.StyleTypes.KILL,1)
+		instance_create_depth(x,y,0,obj_corpse);
 		instance_destroy();
 	}
 	
 	if y > room_height + 32 {
 		if collision_special(x) {
-			
 			instance_destroy();
 		}
 	}

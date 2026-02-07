@@ -13,7 +13,8 @@ patternRarity = 2000;
 windRarity = 100;
 decoRarity = 20;
 fuelRarity = 777;
-enemyRarity = 1200;
+
+enemyCooldown = 0;
 
 function dist_meet_frequency(_rarity) {
 	return (floor(playerDistance/_rarity) > floor(prevDistance/_rarity))
@@ -25,6 +26,7 @@ hitlines = [];
 
 maxPlayerFuel = 1200;
 playerFuel = maxPlayerFuel;
+playerFuelCooldown = 0;
 playerStyle = 0;
 playerTempStyle = 0;
 playerStyleActivity = 0;
@@ -34,6 +36,7 @@ playerStyleDisplayDecay = 0;
 parryStreak = 0;
 function player_parry() {
 	parryStreak++;
+	playerFuelCooldown = 120;
 	award_style(x,y,global.StyleTypes.PARRY,parryStreak)
 }
 function player_damage() {

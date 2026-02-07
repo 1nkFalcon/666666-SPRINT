@@ -37,6 +37,14 @@ function collision_general(_x,_y,_obj) {
 	return false;
 }
 
+function create_obstacle(_x,_y,_sprite=spr_obstacle,_Xv=0,_Yv=0,_ignorePlayerMovement=false) {
+	with instance_create_depth(_x,_y,0,obj_obstacle) {
+		Xv = _Xv;
+		Yv = _Yv;
+		ignorePlayerMovement = _ignorePlayerMovement;
+	}
+}
+
 function collision_special(_x) {
 	if place_meeting(_x,obj_player.y,obj_player) {
 		if abs(obj_player.z - z) < 32 {
@@ -73,7 +81,8 @@ global.StyleTypes = {
 	DAMAGE: new bonus_type("HIT",-400,0),
 	REFUEL: new bonus_type("REFUEL",-200,0),
 	HIT: new bonus_type("HIT",200,180),
-	KILL: new bonus_type("KILL",2000,232)
+	KILL: new bonus_type("KILL",1000,232),
+	HARVEST: new bonus_type("HARVEST",2000,232)
 }
 
 function style_position(_order) {
