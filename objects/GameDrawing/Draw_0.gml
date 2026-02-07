@@ -13,7 +13,7 @@ shader_set_uniform_f(u_refx,x);
 shader_set_uniform_f(u_close,closeWidth);
 shader_set_uniform_f(u_yoffset,0);
 
-for (var _i = MiscellaneousScriptz.playerDistance % 64; _i < room_height + 64; _i += 64) {
+for (var _i = GameManager.playerDistance % 64; _i < room_height + 64; _i += 64) {
 	draw_sprite_stretched(spr_road,0,0,_i,room_width,64);
 	for (var _j = 1; _j < room_width / horizonWidth; _j++) {
 		draw_sprite_stretched(spr_ground,0,room_width*_j,_i,room_width,64);
@@ -47,9 +47,11 @@ with obj_gameobject {
 
 array_sort(_instances, function(a,b) {return a.depth < b.depth});
 
+shader_set(shd_flash);
 for (var _i = 0; _i < array_length(_instances); _i++) {
 	with _instances[_i] {
 		var _newpos = _translate_point(x,y);
 		selfDraw(_newpos[0],_newpos[1],_newpos[2]);
 	}
 }
+shader_reset();

@@ -44,9 +44,32 @@ if dist_meet_frequency(decoRarity) {
 	instance_create_depth((-random(4))*room_width,0,0,obj_decoration);
 	instance_create_depth(random(room_width),random(room_height),0,obj_windeffect);
 }
+if dist_meet_frequency(fuelRarity) {
+	instance_create_depth(random(room_width),0,0,obj_refuel);
+}
+if dist_meet_frequency(enemyRarity) {
+	instance_create_depth(-room_width*8,room_height/4+random_range(-64,64),0,obj_enemy);
+}
 
 if hitstop < 0 {
 	audio_resume_all();
+}
+
+while array_length(styleHelpers) > 20 || playerStyleDisplayDecay <= 0 {
+	array_shift(styleHelpers);
+	with obj_style_display_helper {
+		order --;
+	}
+	playerStyleDisplayDecay = 10;
+}
+
+if hitstop < 0 {
+	playerStyleDisplayDecay--;
+	playerStyleActivity -= 5 + playerStyleActivity/2000;
+	playerStyleActivity = clamp(playerStyleActivity,0,maxPlayerStyleActivity);
+	obj_player.baseSpeed = max(obj_player.minSpeed,lerp(0,obj_player.maxSpeed,playerStyleActivity/maxPlayerStyleActivity))
+	playerTempStyle -= playerTempStyle / 20;
+	playerFuel = min(maxPlayerFuel,playerFuel-1);
 }
 
 prevDistance = playerDistance;

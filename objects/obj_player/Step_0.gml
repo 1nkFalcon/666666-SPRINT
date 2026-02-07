@@ -1,6 +1,6 @@
 /// @description Insert description here
 // You can write your code in this editor
-if MiscellaneousScriptz.hitstop <= 0 {
+if GameManager.hitstop <= 0 {
 	var _keyLeft = keyboard_check(vk_left) || keyboard_check(ord("A"));
 	var _keyRight = keyboard_check(vk_right) || keyboard_check(ord("D"));
 	
@@ -17,10 +17,11 @@ if MiscellaneousScriptz.hitstop <= 0 {
 	var _xInput = _keyRight - _keyLeft;
 	var _zInput = _keyUp - _keyDown;
 	
-	loop_sound(_xInput != 0,snd_slide)
-	loop_sound(_xInput == 0,snd_drift)
-
 	var _grounded = z <= 0;
+	
+	loop_sound(_xInput != 0 && _grounded,snd_slide)
+	loop_sound(_xInput == 0 && _grounded,snd_drift)
+	loop_sound(!_grounded,snd_hover)
 	
 	if _grounded {
 		z = 0;
@@ -87,7 +88,7 @@ if MiscellaneousScriptz.hitstop <= 0 {
 
 	x += Xv;
 	z += Zv;
-	MiscellaneousScriptz.playerDistance += Yv;
+	GameManager.playerDistance += Yv;
 	
 	Yv += (baseSpeed - Yv) / 100;
 	

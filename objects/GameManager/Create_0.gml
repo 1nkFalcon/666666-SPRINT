@@ -1,0 +1,52 @@
+/// @description Insert description here
+// You can write your code in this editor
+instance_create_depth(0,0,0,GameDrawing)
+instance_create_depth(room_width/2,room_height,0,obj_player);
+
+global.gameInstances = [obj_player,obj_obstacle,obj_decoration] // all things to treat specially
+
+prevDistance = 0;
+playerDistance = 0;
+
+obstacleRarity = 100;
+patternRarity = 2000;
+windRarity = 100;
+decoRarity = 20;
+fuelRarity = 777;
+enemyRarity = 1200;
+
+function dist_meet_frequency(_rarity) {
+	return (floor(playerDistance/_rarity) > floor(prevDistance/_rarity))
+}
+
+hitstop = 0;
+hitcolor = c_white;
+hitlines = [];
+
+maxPlayerFuel = 1200;
+playerFuel = maxPlayerFuel;
+playerStyle = 0;
+playerTempStyle = 0;
+playerStyleActivity = 0;
+maxPlayerStyleActivity = 20000;
+playerStyleDisplayDecay = 0;
+
+parryStreak = 0;
+function player_parry() {
+	parryStreak++;
+	award_style(x,y,global.StyleTypes.PARRY,parryStreak)
+}
+function player_damage() {
+	parryStreak = 0;
+	award_style(x,y,global.StyleTypes.DAMAGE,1)
+}
+
+audio_play_sound(mus_temp,-1,1);
+
+styleHelpers = [];
+
+function draw_circle_bar(_x,_y,_r,_startAngle,_diff,_weight) {
+	for (var _i = 0; abs(_i) < abs(_diff); _i += 0.2*sign(_diff)) {
+		draw_circle(_x+lengthdir_x(_r,_startAngle+_i),_y+lengthdir_y(_r,_startAngle+_i),_weight,false);
+	}
+}

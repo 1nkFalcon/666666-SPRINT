@@ -15,7 +15,7 @@
   "name":"snd_collision",
   "parent":{
     "name":"Obstacle",
-    "path":"folders/Obstacle.yy",
+    "path":"folders/Game Elements/Obstacle.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

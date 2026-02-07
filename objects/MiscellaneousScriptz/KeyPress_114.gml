@@ -1,3 +1,2 @@
-/// @description Insert description here
-// You can write your code in this editor
-show_debug_overlay(1);
+/// @description toggle debug
+show_debug_overlay(!is_debug_overlay_open());

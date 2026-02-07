@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Player",
-    "path":"folders/Player.yy",
+    "path":"folders/Game Elements/Player.yy",
   },
   "parentObjectId":{
     "name":"obj_gameobject",

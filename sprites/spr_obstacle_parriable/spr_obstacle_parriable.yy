@@ -27,7 +27,7 @@
   "origin":7,
   "parent":{
     "name":"Obstacle",
-    "path":"folders/Obstacle.yy",
+    "path":"folders/Game Elements/Obstacle.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

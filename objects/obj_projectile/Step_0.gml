@@ -1,6 +1,6 @@
 /// @description Insert description here
 // You can write your code in this editor
-if MiscellaneousScriptz.hitstop <= 0 {
+if GameManager.hitstop <= 0 {
 	x += Xv;
 	y += Yv;
 	
@@ -16,6 +16,9 @@ if MiscellaneousScriptz.hitstop <= 0 {
 			instance_create_depth(x,y,0,obj_hiteffect);
 			if parriable {
 				instance_create_depth(x,y,0,obj_projectile);
+				award_style(x,y,global.StyleTypes.CHAIN,1)
+			} else {
+				award_style(x,y,global.StyleTypes.DESTROY,_hits)
 			}
 			instance_destroy();
 		}

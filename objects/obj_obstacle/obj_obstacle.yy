@@ -12,7 +12,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Obstacle",
-    "path":"folders/Obstacle.yy",
+    "path":"folders/Game Elements/Obstacle.yy",
   },
   "parentObjectId":{
     "name":"obj_gameobject",

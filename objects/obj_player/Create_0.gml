@@ -7,6 +7,8 @@ event_inherited();
 ignorePlayerMovement = true;
 
 baseSpeed = 10;
+minSpeed = 8;
+maxSpeed = 30;
 Yv = 0;
 
 groundAcceleration = 2
@@ -33,7 +35,7 @@ function loop_sound(_cond,_index) {
 
 selfDraw = function(_x,_y,_scale) {
 	if dashTime > 0 {
-		draw_sprite_ext(spr_player_dash,0,_x,_y-(z+32)*_scale,_scale,_scale,dashTime*17,c_white,1);
+		draw_sprite_ext(spr_player_dash,0,_x,_y-(z+32)*_scale,_scale,_scale,dashTime*17,c_white,0);
 	}
 	draw_self_default(_x,_y,_scale);
 }
