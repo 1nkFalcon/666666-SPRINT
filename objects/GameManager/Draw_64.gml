@@ -25,6 +25,12 @@ draw_set_valign(fa_middle);
 draw_text_background(_guiWidth/2 + _endAnim,48,string("{0}m",playerDistance/20),5,0,#998e1a);
 draw_text_background(_guiWidth/2 + _endAnim,104,"DISTANCE TRAVELED",3,0,c_black);
 
+
+draw_set_halign(fa_left);
+draw_text_background(32 + _endAnim,104,"RUN TIME",3,0,c_black);
+draw_text_background(32 + _endAnim,48,string("{0}SEC",runTime/60),5,0,#998e1a);
+
+draw_set_halign(fa_center);
 draw_set_color(c_black);
 var _x, _y;
 if instance_exists(GameDrawing) {
@@ -33,24 +39,27 @@ if instance_exists(GameDrawing) {
 	_x = _guiWidth/2 + _endAnim;
 }
 _y = _guiHeight/2;
-draw_circle_bar(_x,_y,512,225,-90,24);
+
+var _barSpread = 80;
+
+draw_circle_bar(_x,_y,512,180+_barSpread/2,-_barSpread,24);
 draw_set_color(c_orange);
-draw_circle_bar(_x,_y,512,225,-max(0,90*playerFuel/maxPlayerFuel),20);
+draw_circle_bar(_x,_y,512,180+_barSpread/2,-max(0,_barSpread*playerFuel/maxPlayerFuel),20);
 draw_set_color(c_green);
-draw_circle_bar(_x,_y,512,225,-max(0,90*playerFuelCooldown/120),20);
-draw_text_background(_x+lengthdir_x(512,130),_y+lengthdir_y(512,130),"FUEL",3,-50,c_black)
+draw_circle_bar(_x,_y,512,180+_barSpread/2,-max(0,_barSpread*playerFuelCooldown/120),20);
+draw_text_background(_x+lengthdir_x(512,180-_barSpread/2-5),_y+lengthdir_y(512,180-_barSpread/2-5),"FUEL",3,-_barSpread/2-5,c_black)
 
 draw_set_color(c_black);
-draw_circle_bar(_x,_y,512,-45,90,24);
+draw_circle_bar(_x,_y,512,-_barSpread/2,_barSpread,24);
 draw_set_color(c_green);
-draw_circle_bar(_x,_y,512,-45,max(0,90*obj_player.Yv/obj_player.maxSpeed),20);
-draw_text_background(_x+lengthdir_x(512,50),_y+lengthdir_y(512,50),"SPEED",3,50,c_black)
+draw_circle_bar(_x,_y,512,-_barSpread/2,max(0,_barSpread*obj_player.Yv/obj_player.maxSpeed),20);
+draw_text_background(_x+lengthdir_x(512,_barSpread/2+5),_y+lengthdir_y(512,_barSpread/2+5),"SPEED",3,_barSpread/2+5,c_black)
 
 draw_set_color(c_black);
-draw_circle_bar(_x,_y,576,-45,90,24);
+draw_circle_bar(_x,_y,576,-_barSpread/2,_barSpread,24);
 draw_set_color(c_green);
-draw_circle_bar(_x,_y,576,-45,max(0,90*playerStyleActivity/maxPlayerStyleActivity),20);
-draw_text_background(_x+lengthdir_x(576,-50),_y+lengthdir_y(576,-50),"STYLE",3,-50,c_black)
+draw_circle_bar(_x,_y,576,-_barSpread/2,max(0,_barSpread*playerStyleActivity/maxPlayerStyleActivity),20);
+draw_text_background(_x+lengthdir_x(576,-_barSpread/2-5),_y+lengthdir_y(576,-_barSpread/2-5),"STYLE",3,-_barSpread/2-5,c_black)
 
 draw_set_color(c_black);
 draw_set_alpha(0.8);
@@ -59,6 +68,7 @@ draw_rectangle(0,0,_endAnim,_guiHeight,false);
 var _lines = [
 	string("DISTANCE TRAVELLED (YOUR GOAL): {0}m",playerDistance/20),
 	string("STYLE EARNED: {0}",playerStyle),
+	string("TIME SURVIVED: {0}SEC",runTime/60),
 	"",
 	"THANKS FOR PLAYING!",
 	"PRESS F1 TO TRY ANOTHER RUN"

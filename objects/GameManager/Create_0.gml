@@ -8,6 +8,8 @@ global.gameInstances = [obj_player,obj_obstacle,obj_decoration] // all things to
 prevDistance = 0;
 playerDistance = 0;
 
+runTime = 0;
+
 gameEnd = 0;
 endAnimation = 0;
 
@@ -15,7 +17,7 @@ obstacleRarity = 100;
 patternRarity = 2000;
 windRarity = 100;
 decoRarity = 20;
-fuelRarity = 3333;
+fuelRarity = 2222;
 
 enemyCooldown = 0;
 
@@ -40,10 +42,12 @@ parryStreak = 0;
 function player_parry() {
 	parryStreak++;
 	playerFuelCooldown = 120;
+	obj_player.hasDash = true;
 	award_style(x,y,global.StyleTypes.PARRY,parryStreak)
 }
 function player_damage() {
 	parryStreak = 0;
+	obj_player.iframes = 60;
 	if playerFuelCooldown > 0 {
 		playerFuelCooldown = 0;
 	} else {

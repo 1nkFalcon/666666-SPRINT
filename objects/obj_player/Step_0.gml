@@ -1,5 +1,16 @@
 /// @description Insert description here
 // You can write your code in this editor
+
+
+var _keyDashPressed = keyboard_check_pressed(vk_shift) * takeInput;
+if _keyDashPressed {
+	dashBuffer = 20;
+}
+var _keyJumpPressed = keyboard_check_pressed(vk_space) * takeInput;
+if _keyJumpPressed {
+	jumpBuffer = 20;
+}
+
 if GameManager.hitstop <= 0 {
 	var _keyLeft = keyboard_check(vk_left) || keyboard_check(ord("A"));
 	var _keyRight = keyboard_check(vk_right) || keyboard_check(ord("D"));
@@ -11,8 +22,6 @@ if GameManager.hitstop <= 0 {
 	//var _keyJumpPressed = keyboard_check_pressed(vk_up) || keyboard_check_pressed(ord("W")) || keyboard_check_pressed(vk_space);
 
 	var _keyJump = keyboard_check(vk_space) * takeInput;
-	var _keyJumpPressed = keyboard_check_pressed(vk_space) * takeInput;
-	var _keyDashPressed = keyboard_check_pressed(vk_shift) * takeInput;
 
 	var _xInput = _keyRight - _keyLeft;
 	var _zInput = _keyUp - _keyDown;
@@ -51,25 +60,18 @@ if GameManager.hitstop <= 0 {
 		Zv = 0;
 		hasDash = true;
 	}
-	
-	if _keyJumpPressed {
-		jumpBuffer = 20;
-	}
 	if _keyJump && jumpBuffer > 0 && z == 0 {
 		jumpBuffer = 0;
 		Zv = 4.5;
 		jumping = true;
 		audio_play_sound(snd_jump,0,0)
 	}
+	
 	if (!_keyJump && jumping) || Zv < 0 {
 		jumping = false;
 		if Zv > 0 {
 			Zv *= 0.2
 		}
-	}
-	
-	if _keyDashPressed {
-		dashBuffer = 20;
 	}
 	if dashBuffer > 0 && hasDash {
 		dashBuffer = 0;
@@ -87,6 +89,12 @@ if GameManager.hitstop <= 0 {
 		}
 		Rv = 10;
 	}
+	
+	if iframes >= 0 {
+		image_alpha = 0.5+0.5*sin(iframes*2*pi/10);
+	} else {
+		image_alpha = 0;
+	}
 
 	x += Xv;
 	z += Zv;
@@ -97,4 +105,5 @@ if GameManager.hitstop <= 0 {
 	jumpBuffer--;
 	dashBuffer--;
 	dashTime --;
+	iframes--;
 }

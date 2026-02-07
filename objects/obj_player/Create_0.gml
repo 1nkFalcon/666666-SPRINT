@@ -18,6 +18,8 @@ airAcceleration = 0.5
 groundFriction = 0.9
 airFriction = 0.98
 
+iframes = 0;
+
 jumpBuffer = 0;
 jumping = 0;
 dashBuffer = 0;

@@ -11,7 +11,8 @@ if GameManager.hitstop <= 0 {
 				freeze(15,c_green,snd_deflect);
 				destroyEffect = 2;
 				GameManager.player_parry();
-				instance_create_depth(x,y,0,obj_projectile)
+				var _behavior = sprite_index == spr_obstacle_spikes_parriable
+				instance_create_depth(x,y,0,obj_projectile).behavior = _behavior;
 				var _x = x;
 				var _y = y;
 				var _id = id;
@@ -25,9 +26,11 @@ if GameManager.hitstop <= 0 {
 					}
 				}
 			} else {
-				freeze(10,c_red,snd_collision);
-				GameManager.player_damage();
-				obj_player.Yv *= 0.7;
+				if obj_player.iframes < 0 {
+					freeze(10,c_red,snd_collision);
+					GameManager.player_damage();
+					obj_player.Yv *= 0.5;
+				}
 			}
 		} else {
 			destroyEffect = 0;

@@ -1,5 +1,16 @@
 // Script assets have changed for v2.3.0 see
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
+function instance_random(_inst) {
+	var _pool = [];
+	with _inst {
+		array_push(_pool,id)
+	}
+	if array_length(_pool) == 0 {
+		return noone;
+	}
+	return _pool[irandom(array_length(_pool)-1)];
+}
+
 function freeze(_duration,_color,_soundid=-1) {
 	with GameManager {
 		hitstop = max(hitstop,_duration);
@@ -87,7 +98,7 @@ global.StyleTypes = {
 	SHOCKWAVE: new bonus_type("SHOCKWAVE",20,111),
 	DESTROY: new bonus_type("BOWLING",10,30),
 	CHAIN: new bonus_type("CHAIN",50,78),
-	DAMAGE: new bonus_type("HIT",-400,0),
+	DAMAGE: new bonus_type("HIT",-500,0),
 	REFUEL: new bonus_type("REFUEL",200,70),
 	HIT: new bonus_type("HIT",200,180),
 	KILL: new bonus_type("KILL",1000,232),
@@ -111,6 +122,9 @@ function award_style(_x,_y,_type,_amount) {
 	GameManager.playerStyle += _styleAmount;
 	GameManager.playerTempStyle += _styleAmount;
 	GameManager.playerStyleActivity += _styleAmount;
+	if _type == global.StyleTypes.DAMAGE {
+		GameManager.playerStyleActivity /= 2;
+	}
 	GameManager.playerStyleDisplayDecay = 60;
 	var _id;
 	with instance_create_depth(-512,style_position(_order),0,obj_style_display_helper) {

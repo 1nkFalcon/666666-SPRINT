@@ -8,8 +8,13 @@ if GameManager.hitstop <= 0 {
 	
 	if attackCooldown <= 0 {
 		var _shootDirection = point_direction(x,y,obj_player.x,obj_player.y);
-		create_obstacle(x,y,64,spr_obstacle_spikes,lengthdir_x(16,_shootDirection),lengthdir_y(16,_shootDirection),true,false)
+		var _special = 1; //attackCycle == 2
+		create_obstacle(x,y,64,_special ? spr_obstacle_spikes_parriable : spr_obstacle_spikes,lengthdir_x(16,_shootDirection),lengthdir_y(16,_shootDirection),true,_special)
 		attackCooldown = 60;
+		attackCycle++;
+		if attackCycle == 3 {
+			attackCycle = 0;
+		}
 	}
 	
 	Xv = (targetx - x) / 10
@@ -19,14 +24,7 @@ if GameManager.hitstop <= 0 {
 	var _id = id;
 	with obj_projectile {
 		if collision_general(x,y,_id) {
-			_id.HP --;
-			_id.image_alpha = 1;
-			award_style(x,y,global.StyleTypes.HIT,1)
-			audio_play_sound(snd_hit,0,0);
-			with instance_create_depth(x,y,0,obj_hiteffect) {
-				sprite_index = spr_hit;
-				drawScale *= 4;
-			}
+			with _id self_hit();
 			instance_destroy();
 		}
 	}

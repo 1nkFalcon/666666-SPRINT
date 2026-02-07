@@ -9,3 +9,7 @@ Yv = -10;
 Xv = random_range(-30,30);
 
 hits = 0;
+
+behavior = 0;
+
+lifetime = 0;

@@ -81,9 +81,7 @@ if hitstop < 0 {
 	enemyCooldown--;
 }
 
-if playerFuel < 0 {
-	gameEnd = true;
-}
+gameEnd = playerFuel < 0;
 
 if gameEnd {
 	obj_player.baseSpeed = 0;
@@ -93,6 +91,8 @@ if gameEnd {
 	if obj_player.Yv < 0.01 {
 		endAnimation += (1 - endAnimation) / 20
 	}
+} else {
+	runTime ++;
 }
 
 prevDistance = playerDistance;
