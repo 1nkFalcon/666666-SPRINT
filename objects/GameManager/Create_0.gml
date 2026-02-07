@@ -13,11 +13,14 @@ runTime = 0;
 gameEnd = 0;
 endAnimation = 0;
 
+obstacleSpawnRate = 1;
+enemySpawnRate = 1;
+
 obstacleRarity = 100;
 patternRarity = 2000;
 windRarity = 100;
 decoRarity = 20;
-fuelRarity = 2222;
+fuelRarity = 1111;
 
 enemyCooldown1 = infinity;
 enemyCooldown2 = infinity;
@@ -40,17 +43,22 @@ maxPlayerStyleActivity = 20000;
 playerStyleDisplayDecay = 0;
 
 thresholds = [
-	20_000,
-	50_000,
-	80_000,
-	140_000
+	20_000, // 0
+	50_000, // 1
+	80_000, // 2
+	140_000, // 3
+	180_000, // 4
+	240_000 // 5
 ]
 currentThreshold = 0;
 
 thresholdTexts = [
-	"YOU'VE CAUGHT SOMEONE'S ATTENTION...",
-	"KEEP GOING!!",
-	"IDK WHAT ELSE TO SAY LOL"
+	"YOU'VE CAUGHT SOMEONE'S ATTENTION...", // 1
+	"KEEP GOING!!", // 2
+	"IDK WHAT ELSE TO SAY LOL", // 3
+	"YOUR ENEMIES GROW AGGRESSIVE", // 4
+	"AN OMINOUS FEELING OVERCOMES YOU...", // 5
+	"THE CHALLENGER APPEARS!"
 ]
 
 parryStreak = 0;

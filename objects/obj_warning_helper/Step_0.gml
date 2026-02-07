@@ -4,7 +4,7 @@
 var _guiHeight = display_get_gui_height();
 
 if time < 240 {
-	y = ((_guiHeight/2) - y) / 10;
+	y += ((_guiHeight/4) - y) / 20;
 } else {
 	y -= 10;
 	if y < -512 {
