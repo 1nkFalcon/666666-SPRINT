@@ -48,7 +48,7 @@ if dist_meet_frequency(decoRarity) {
 	instance_create_depth((-random(4))*room_width,0,0,obj_decoration);
 	instance_create_depth(random(room_width),random(room_height),0,obj_windeffect);
 }
-if dist_meet_frequency(fuelRarity) {
+if dist_meet_frequency(fuelRarity/fuelSpawnRate) {
 	instance_create_depth(random(room_width),0,0,obj_refuel);
 }
 if enemyCooldown1 < 0 {
@@ -116,23 +116,29 @@ if playerStyle > thresholds[currentThreshold] {
 		case 1:
 			obstacleSpawnRate = 0.5;
 			enemyCooldown2 = 0;
+			fuelSpawnRate = 1.8;
 			break;
 		case 2:
 			enemyCooldown1 = 0;
+			fuelSpawnRate = 1.7;
 			break;
 		case 3:
 			obstacleSpawnRate = 1;
+			fuelSpawnRate = 1.6;
 			break;
 		case 4:
 			enemySpawnRate = 2;
+			fuelSpawnRate = 1.5;
 			break;
 		case 5:
 			obstacleSpawnRate = 0.2;
 			enemySpawnRate = 4;
+			fuelSpawnRate = 1.4;
 			break;
 		case 6:
 			obstacleSpawnRate = 0;
 			enemySpawnRate = 0;
+			fuelSpawnRate = 1.3;
 			instance_create_depth(-room_width*8,room_height/3,0,obj_enemy_3);
 			break;
 		case 7:
@@ -142,9 +148,11 @@ if playerStyle > thresholds[currentThreshold] {
 			enemyCooldown1 = infinity;
 			enemyCooldown2 = infinity;
 			enemyCooldown4 = 0;
+			fuelSpawnRate = 1.2;
 			break;
 		case 8:
 			obstacleSpawnRate = 1;
+			fuelSpawnRate = 1;
 			enemySpawnRate = 1;
 			enemyCooldown1 = 0;
 			enemyCooldown2 = 0;

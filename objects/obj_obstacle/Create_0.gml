@@ -6,7 +6,7 @@ Yv = 0;
 
 parriable = false;
 
-if random(1) < 0.1 {
+if random(1) < 0.15 {
 	parriable = true;
 }
 
