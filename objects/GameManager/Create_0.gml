@@ -8,6 +8,9 @@ global.gameInstances = [obj_player,obj_obstacle,obj_decoration] // all things to
 prevDistance = 0;
 playerDistance = 0;
 
+gameEnd = 0;
+endAnimation = 0;
+
 obstacleRarity = 100;
 patternRarity = 2000;
 windRarity = 100;
@@ -41,6 +44,11 @@ function player_parry() {
 }
 function player_damage() {
 	parryStreak = 0;
+	if playerFuelCooldown > 0 {
+		playerFuelCooldown = 0;
+	} else {
+		playerFuel -= maxPlayerFuel/8;
+	}
 	award_style(x,y,global.StyleTypes.DAMAGE,1)
 }
 

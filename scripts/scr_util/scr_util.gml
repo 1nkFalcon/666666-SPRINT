@@ -37,8 +37,9 @@ function collision_general(_x,_y,_obj) {
 	return false;
 }
 
-function create_obstacle(_x,_y,_sprite=-1,_Xv=0,_Yv=0,_ignorePlayerMovement=false,_parriable=-1) {
+function create_obstacle(_x,_y,_z=0,_sprite=-1,_Xv=0,_Yv=0,_ignorePlayerMovement=false,_parriable=-1) {
 	with instance_create_depth(_x,_y,0,obj_obstacle) {
+		z = _z;
 		Xv = _Xv;
 		Yv = _Yv;
 		ignorePlayerMovement = _ignorePlayerMovement;
@@ -112,7 +113,7 @@ function award_style(_x,_y,_type,_amount) {
 	GameManager.playerStyleActivity += _styleAmount;
 	GameManager.playerStyleDisplayDecay = 60;
 	var _id;
-	with instance_create_depth(-256,style_position(_order),0,obj_style_display_helper) {
+	with instance_create_depth(-512,style_position(_order),0,obj_style_display_helper) {
 		_id = id;
 		color = make_color_hsv(_type.color,255,0.75*255);
 		text = string("{0} x{1} (+{2})",_type.name,_amount,_styleAmount);

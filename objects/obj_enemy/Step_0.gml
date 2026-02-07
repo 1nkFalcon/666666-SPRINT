@@ -8,7 +8,8 @@ if GameManager.hitstop <= 0 {
 	
 	if attackCooldown <= 0 {
 		var _shootDirection = point_direction(x,y,obj_player.x,obj_player.y);
-		create_obstacle(x,y,spr_obstacle_spikes,lengthdir_x(4,_shootDirection),lengthdir_x(4,_shootDirection),true,false)
+		create_obstacle(x,y,64,spr_obstacle_spikes,lengthdir_x(16,_shootDirection),lengthdir_y(16,_shootDirection),true,false)
+		attackCooldown = 60;
 	}
 	
 	Xv = (targetx - x) / 10
@@ -43,5 +44,6 @@ if GameManager.hitstop <= 0 {
 	}
 	
 	movementCooldown--;
+	attackCooldown--;
 	image_alpha -= 0.005;
 }

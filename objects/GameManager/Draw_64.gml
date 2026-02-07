@@ -3,7 +3,9 @@
 var _guiWidth = display_get_gui_width();
 var _guiHeight = display_get_gui_height();
 
-draw_sprite_ext(spr_styledisplay,0,_guiWidth,_guiHeight,16,16,0,c_white,1);
+var _endAnim = endAnimation * _guiWidth;
+
+draw_sprite_ext(spr_styledisplay,0,_guiWidth + _endAnim,_guiHeight,16,16,0,c_white,1);
 
 draw_set_halign(fa_right);
 draw_set_valign(fa_bottom);
@@ -12,24 +14,23 @@ draw_set_font(fnt_base);
 var _shake = max(0,playerTempStyle/40)
 var _xshake = random_range(-_shake,_shake);
 var _yshake = random_range(-_shake,_shake);
-draw_text_background(_guiWidth+_xshake,_guiHeight+_yshake,string("{0} STYLE POINTS",playerStyle),4,0,c_blue);
+draw_text_background(_guiWidth+_xshake + _endAnim,_guiHeight+_yshake,string("{0} STYLE POINTS",playerStyle),4,0,c_blue);
 
 with obj_style_display_helper {
 	draw_text_background(_guiWidth-x,y,text,2,0,color);
 }
 
-
 draw_set_halign(fa_center);
 draw_set_valign(fa_middle);
-draw_text_background(_guiWidth/2,48,string("{0}m",playerDistance/20),5,0,#998e1a);
-draw_text_background(_guiWidth/2,104,"DISTANCE TRAVELED",3,0,c_black);
+draw_text_background(_guiWidth/2 + _endAnim,48,string("{0}m",playerDistance/20),5,0,#998e1a);
+draw_text_background(_guiWidth/2 + _endAnim,104,"DISTANCE TRAVELED",3,0,c_black);
 
 draw_set_color(c_black);
 var _x, _y;
 if instance_exists(GameDrawing) {
-	_x = _guiWidth/2 + (obj_player.x - GameDrawing.x) * _guiWidth / room_width;
+	_x = _guiWidth/2 + (obj_player.x - GameDrawing.x) * _guiWidth / room_width + _endAnim;
 } else {
-	_x = _guiWidth/2
+	_x = _guiWidth/2 + _endAnim;
 }
 _y = _guiHeight/2;
 draw_circle_bar(_x,_y,512,225,-90,24);
@@ -50,6 +51,24 @@ draw_circle_bar(_x,_y,576,-45,90,24);
 draw_set_color(c_green);
 draw_circle_bar(_x,_y,576,-45,max(0,90*playerStyleActivity/maxPlayerStyleActivity),20);
 draw_text_background(_x+lengthdir_x(576,-50),_y+lengthdir_y(576,-50),"STYLE",3,-50,c_black)
+
+draw_set_color(c_black);
+draw_set_alpha(0.8);
+draw_rectangle(0,0,_endAnim,_guiHeight,false);
+
+var _lines = [
+	string("DISTANCE TRAVELLED (YOUR GOAL): {0}m",playerDistance/20),
+	string("STYLE EARNED: {0}",playerStyle),
+	"",
+	"THANKS FOR PLAYING!",
+	"PRESS F1 TO TRY ANOTHER RUN"
+]
+
+draw_set_halign(fa_left);
+draw_set_valign(fa_top);
+for (var _i = 0; _i < array_length(_lines); _i++) {
+	draw_text_background(32-_guiWidth+_endAnim,64*(_i+1),_lines[_i],4,0,c_green)
+}
 
 /*
 draw_set_color(hitcolor);

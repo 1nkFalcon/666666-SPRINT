@@ -10,12 +10,14 @@ if GameManager.hitstop <= 0 {
 	//var _keyJump = keyboard_check(vk_up) || keyboard_check(ord("W")) || keyboard_check(vk_space);
 	//var _keyJumpPressed = keyboard_check_pressed(vk_up) || keyboard_check_pressed(ord("W")) || keyboard_check_pressed(vk_space);
 
-	var _keyJump = keyboard_check(vk_space);
-	var _keyJumpPressed = keyboard_check_pressed(vk_space);
-	var _keyDashPressed = keyboard_check_pressed(vk_shift);
+	var _keyJump = keyboard_check(vk_space) * takeInput;
+	var _keyJumpPressed = keyboard_check_pressed(vk_space) * takeInput;
+	var _keyDashPressed = keyboard_check_pressed(vk_shift) * takeInput;
 
 	var _xInput = _keyRight - _keyLeft;
 	var _zInput = _keyUp - _keyDown;
+	_xInput *= takeInput;
+	_zInput *= takeInput;
 	
 	var _grounded = z <= 0;
 	

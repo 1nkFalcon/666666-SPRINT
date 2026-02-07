@@ -4,6 +4,8 @@
 // Inherit the parent event
 event_inherited();
 
+takeInput = true;
+
 ignorePlayerMovement = true;
 
 baseSpeed = 10;

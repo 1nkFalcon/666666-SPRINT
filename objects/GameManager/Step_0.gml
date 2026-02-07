@@ -72,9 +72,27 @@ if hitstop < 0 {
 	playerTempStyle -= playerTempStyle / 20;
 	playerFuelCooldown--;
 	if playerFuelCooldown < 0 {
-		playerFuel = min(maxPlayerFuel,playerFuel-1);
+		if playerFuel > 300 {
+			playerFuel = min(maxPlayerFuel,playerFuel-1);
+		} else {
+			playerFuel = min(maxPlayerFuel,playerFuel-0.5);
+		}
 	}
 	enemyCooldown--;
+}
+
+if playerFuel < 0 {
+	gameEnd = true;
+}
+
+if gameEnd {
+	obj_player.baseSpeed = 0;
+	obj_player.takeInput = 0;
+	obj_player.Yv *= 0.99;
+	
+	if obj_player.Yv < 0.01 {
+		endAnimation += (1 - endAnimation) / 20
+	}
 }
 
 prevDistance = playerDistance;
