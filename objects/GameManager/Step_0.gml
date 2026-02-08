@@ -99,7 +99,7 @@ if hitstop < 0 {
 
 gameEnd = playerFuel < 0;
 
-if gameEnd {
+if gameEnd || gameWin {
 	obj_player.baseSpeed = 0;
 	obj_player.takeInput = 0;
 	obj_player.Yv *= 0.99;
