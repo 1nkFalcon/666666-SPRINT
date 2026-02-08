@@ -4,7 +4,7 @@ event_inherited();
 
 HP = infinity;
 
-drawScale = 16;
+drawScale = 12;
 
 attackCooldown = 60;
 attackCycle = 0;

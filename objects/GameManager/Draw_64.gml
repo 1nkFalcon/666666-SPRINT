@@ -29,7 +29,6 @@ draw_set_halign(fa_left);
 draw_text_background(32 + _endAnim,_guiHeight-104,string("{0}m",playerDistance/20),5,0,#998e1a);
 draw_text_background(32 + _endAnim,_guiHeight-48,"DISTANCE TRAVELED",3,0,c_black);
 
-
 draw_text_background(32 + _endAnim,104,"RUN TIME",3,0,c_black);
 draw_text_background(32 + _endAnim,48,string("{0}SEC",runTime/60),5,0,#998e1a);
 
@@ -91,14 +90,18 @@ var _lines = [
 	string("DISTANCE TRAVELLED: {0}m",playerDistance/20),
 	string("TIME SURVIVED: {0}SEC",runTime/60),
 	"",
+	gameWin ? "CONGRATULATIONS! YOU WON!" : "BETTER LUCK NEXT TIME.",
+	gameWin ? "YOUR TIME ACTS AS YOUR \"SCORE\". CAN YOU DO BETTER?" :  "WHY NOT GIVE IT ANOTHER SHOT?",
+	"",
 	"THANKS FOR PLAYING!",
+	"GAME BY 1NKFALCON AND PYXIS",
 	"PRESS [P] TO TRY ANOTHER RUN"
 ]
 
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);
 for (var _i = 0; _i < array_length(_lines); _i++) {
-	draw_text_background(32-_guiWidth+_endAnim,64*(_i+1),_lines[_i],4,0,c_green)
+	draw_text_background(32-_guiWidth+_endAnim,64*(_i+1),_lines[_i],4,0,c_blue)
 }
 
 /*

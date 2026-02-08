@@ -10,7 +10,7 @@ if GameManager.hitstop <= 0 {
 	}
 	
 	if attackCooldown <= 0 {
-		var _shootDirection = point_direction(x,y,obj_player.x,obj_player.y);
+		var _shootDirection = point_direction(x,y,obj_player.x,obj_player.y) + random_range(-10,10);
 		var _special = attackCycle == 2
 		create_obstacle(x,y,64,_special ? spr_obstacle_spikes_parriable : spr_obstacle_spikes,lengthdir_x(16,_shootDirection),lengthdir_y(16,_shootDirection),true,_special)
 		attackCooldown = 120;
@@ -18,6 +18,7 @@ if GameManager.hitstop <= 0 {
 		if attackCycle == 3 {
 			attackCycle = 0;
 		}
+		audio_play_sound(snd_pop,1,0);
 	}
 	
 	movementCooldown--;

@@ -7,8 +7,10 @@ with obj_gameobject {
 	}
 }
 
-playerStyle += (floor(playerDistance/20) > floor(prevDistance/20))
-playerStyle += (runTime % 5) == 0;
+if !gameEnd {
+	playerStyle += (floor(playerDistance/20) > floor(prevDistance/20))
+	playerStyle += (runTime % 5) == 0;
+}
 
 var _obstacleRate = obstacleSpawnRate == 0 ? infinity : 1/obstacleSpawnRate;
 if dist_meet_frequency(obstacleRarity*_obstacleRate) {
@@ -61,7 +63,7 @@ if enemyCooldown2 < 0 {
 }
 if enemyCooldown4 < 0 {
 	instance_create_depth(room_width*8,room_height/4+random_range(-64,64),0,obj_enemy_4);
-	enemyCooldown4 = instance_number(obj_enemy_2) * 600;
+	enemyCooldown4 = instance_number(obj_enemy_4) * 1800;
 }
 
 if hitstop < 0 {
@@ -92,6 +94,7 @@ if hitstop < 0 {
 	}
 	enemyCooldown1-=enemySpawnRate;
 	enemyCooldown2-=enemySpawnRate;
+	enemyCooldown4-=enemySpawnRate;
 }
 
 gameEnd = playerFuel < 0;
@@ -152,10 +155,38 @@ if playerStyle > thresholds[currentThreshold] {
 			break;
 		case 8:
 			obstacleSpawnRate = 1;
-			fuelSpawnRate = 1;
+			fuelSpawnRate = 1.1;
 			enemySpawnRate = 1;
 			enemyCooldown1 = 0;
 			enemyCooldown2 = 0;
+			break;
+		case 9:
+			obstacleSpawnRate = 0;
+			enemySpawnRate = 0;
+			fuelSpawnRate = 3;
+			enemyCooldown1 = infinity;
+			enemyCooldown2 = infinity;
+			enemyCooldown4 = infinity;
+			instance_create_depth(room_width*8,room_height/3,0,obj_enemy_5);
+			break;
+		case 10:
+			with obj_enemy {
+				self_hit();
+				HP = 0;
+			}
+			with obj_obstacle {
+				instance_create_depth(x,y,0,obj_hiteffect);
+				instance_destroy();
+			}
+			with obj_refuel {
+				instance_destroy();
+			}
+			enemyCooldown1 = infinity;
+			enemyCooldown2 = infinity;
+			enemyCooldown4 = infinity;
+			gameEnd = true;
+			gameWin = true;
+			playerFuel = 0;
 			break;
 	}
 }

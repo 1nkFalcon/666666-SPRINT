@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"mus_temp",
+  "%Name":"snd_pop",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,9 +10,9 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":190.61261,
+  "duration":0.562517,
   "exportDir":"",
-  "name":"mus_temp",
+  "name":"snd_pop",
   "parent":{
     "name":"Sounds",
     "path":"folders/Sounds.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"mus_temp.mp3",
-  "volume":0.0,
+  "soundFile":"snd_pop.wav",
+  "volume":1.0,
 }

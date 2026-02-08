@@ -23,7 +23,7 @@ function freeze(_duration,_color,_soundid=-1) {
 	}
 	audio_pause_all();
 	if _soundid != -1 {
-		audio_play_sound(_soundid,0,0);
+		audio_play_sound(_soundid,10,0);
 	}
 	
 }
@@ -70,7 +70,7 @@ function create_obstacle(_x,_y,_z=0,_sprite=-1,_Xv=0,_Yv=0,_ignorePlayerMovement
 
 function collision_special(_x) {
 	if place_meeting(_x,obj_player.y,obj_player) {
-		if abs(obj_player.z - z) < 32 {
+		if abs(obj_player.z - z) < (obj_player.z < z ? obj_player.height : height) {
 			return true;
 		}
 	}

@@ -27,6 +27,7 @@ if GameManager.hitstop <= 0 {
 		if attackCycle == 5 {
 			attackCycle = 0;
 		}
+		audio_play_sound(snd_pop,1,0);
 	}
 	if spawnCooldown <= 0 {
 		instance_create_depth(x,y,0,obj_enemy_1);

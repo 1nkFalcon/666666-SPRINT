@@ -11,6 +11,7 @@ playerDistance = 0;
 runTime = 0;
 
 gameEnd = 0;
+gameWin = 0;
 endAnimation = 0;
 
 obstacleSpawnRate = 1;
@@ -54,7 +55,7 @@ thresholds = [
 	200_000, // 6
 	300_000, // 7
 	400_000, // 8
-	500_000, // 9
+	666_666, // 9
 	999_999_999
 ]
 currentThreshold = 0;
@@ -90,7 +91,7 @@ function player_damage() {
 	award_style(x,y,global.StyleTypes.DAMAGE,1)
 }
 
-audio_play_sound(mus_temp,-1,1);
+audio_play_sound(mus_bigmode,100,1);
 
 styleHelpers = [];
 

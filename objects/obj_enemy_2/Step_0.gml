@@ -20,6 +20,7 @@ if GameManager.hitstop <= 0 {
 		if attackCycle == 3 {
 			attackCycle = 0;
 		}
+		audio_play_sound(snd_pop,1,0);
 	}
 	
 	movementCooldown--;
