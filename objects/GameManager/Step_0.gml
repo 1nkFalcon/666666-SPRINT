@@ -7,7 +7,7 @@ with obj_gameobject {
 	}
 }
 
-if !gameEnd {
+if !gameEnd && !instance_exists(TutorialManager) {
 	playerStyle += (floor(playerDistance/20) > floor(prevDistance/20))
 	playerStyle += (runTime % 5) == 0;
 }

@@ -2,6 +2,7 @@
 // You can write your code in this editor
 instance_create_depth(0,0,0,GameDrawing)
 instance_create_depth(room_width/2,room_height,0,obj_player);
+instance_create_depth(0,0,0,TutorialManager);
 
 global.gameInstances = [obj_player,obj_obstacle,obj_decoration] // all things to treat specially
 
@@ -79,6 +80,9 @@ function player_parry() {
 	playerFuelCooldown = 120;
 	obj_player.hasDash = true;
 	award_style(x,y,global.StyleTypes.PARRY,parryStreak)
+	if instance_exists(TutorialManager) {
+		TutorialManager.phase2count ++;
+	}
 }
 function player_damage() {
 	parryStreak = 0;
@@ -89,6 +93,9 @@ function player_damage() {
 		playerFuel -= maxPlayerFuel/8;
 	}
 	award_style(x,y,global.StyleTypes.DAMAGE,1)
+	if instance_exists(TutorialManager) {
+		TutorialManager.phase1timer = 400;
+	}
 }
 
 audio_play_sound(mus_bigmode,100,1);
