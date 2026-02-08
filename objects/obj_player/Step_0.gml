@@ -73,7 +73,7 @@ if GameManager.hitstop <= 0 {
 			Zv *= 0.2
 		}
 	}
-	if dashBuffer > 0 && hasDash {
+	if dashBuffer > 0 && hasDash && dashTime < 10 {
 		dashBuffer = 0;
 		dashTime = dashMaxTime+1;
 		hasDash = false;

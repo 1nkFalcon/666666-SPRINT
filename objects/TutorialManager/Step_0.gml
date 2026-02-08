@@ -69,6 +69,17 @@ switch phase {
 		}
 		if GameManager.playerFuel > 900 {
 			phase++;
+			GameManager.playerFuel = 100;
+		}
+		break;
+	case 6:
+		if (step % 120) == 0 {
+			with instance_create_depth(random(room_width),0,0,obj_corpse) {
+				Yv = 10;
+			}
+		}
+		if GameManager.playerFuel > 900 {
+			phase++;
 			instance_destroy(obj_obstacle);
 		}
 		break;
