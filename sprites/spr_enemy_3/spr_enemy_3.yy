@@ -20,7 +20,6 @@
   "HTile":false,
   "layers":[
     {"$GMImageLayer":"","%Name":"08f4a6af-c9f8-4aff-a08a-357d0f0f3e8b","blendMode":0,"displayName":"Layer 1","isLocked":false,"name":"08f4a6af-c9f8-4aff-a08a-357d0f0f3e8b","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
-    {"$GMImageLayer":"","%Name":"14b90490-7c98-4745-8422-9c4e7d42505b","blendMode":0,"displayName":"default","isLocked":false,"name":"14b90490-7c98-4745-8422-9c4e7d42505b","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_enemy_3",
   "nineSlice":null,
